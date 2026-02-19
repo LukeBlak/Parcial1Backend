@@ -39,3 +39,27 @@ public function index(Request $request)
             'message' => 'Libro no dispoible'
         ], 404)
     }
+
+
+    public function devolucion(devolucionBookRequest $loan_id)
+    {
+        $loan = Loan::query()
+        ->when(
+            $data = $request
+
+            if($CopiasEstado = 'no disponible'){
+                $CopiasEstado = 'disponible',
+                $CopiasDisponibles += 1
+            } elseif($CopiasEstado = 'disponible'){
+                $CopiasDisponibles += 1
+            } elseif($CopiasTotales = $CopiasDisponibles){
+                return response()->json([
+                    'message' => 'El libro ya fue devuelto'
+                ], 422)
+            }  
+
+        )
+
+        
+
+    }
