@@ -50,16 +50,21 @@ public function index(Request $request)
             if($CopiasEstado = 'no disponible'){
                 $CopiasEstado = 'disponible',
                 $CopiasDisponibles += 1
+                return response()->json([
+                    'message' => 'El libro fue devuelto con exito'
+                ], 220)
             } elseif($CopiasEstado = 'disponible'){
                 $CopiasDisponibles += 1
+                return response()->json([
+                    'message' => 'El libro fue devuelto con exito'
+                ], 220)
             } elseif($CopiasTotales = $CopiasDisponibles){
                 return response()->json([
                     'message' => 'El libro ya fue devuelto'
                 ], 422)
             }  
-
         )
 
-        
+
 
     }
